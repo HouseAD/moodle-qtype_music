@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="question/type/music/db" VERSION="20121010" COMMENT="XMLDB file for Moodle question/type/music"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="qtype_music" COMMENT="Options for music questions">
+      <FIELDS>
+
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" UNSIGNED="true" SEQUENCE="true"
+               NEXT="questionid"/>
+
+        <FIELD NAME="questionid" TYPE="int" LENGTH="10" NOTNULL="true" UNSIGNED="true" DEFAULT="0"
+               SEQUENCE="false" PREVIOUS="id" NEXT="musictheory_musicqtype"/>
+
+        <FIELD NAME="musictheory_musicqtype" TYPE="char" LENGTH="150" NOTNULL="true"
+               SEQUENCE="false" PREVIOUS="questionid" NEXT="musictheory_gradingstrategy"/>
+
+        <FIELD NAME="musictheory_gradingstrategy" TYPE="char" LENGTH="150" NOTNULL="true"
+               SEQUENCE="false" PREVIOUS="musictheory_musicqtype" NEXT="musictheory_optionsxml"/>
+
+        <FIELD NAME="musictheory_optionsxml" TYPE="text" NOTNULL="false"
+               SEQUENCE="false" PREVIOUS="musictheory_gradingstrategy" NEXT="musictheory_randomoptionsxml"/>
+
+        <FIELD NAME="musictheory_randomoptionsxml" TYPE="text" NOTNULL="false"
+               SEQUENCE="false" PREVIOUS="musictheory_optionsxml"/>
+
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id" NEXT="questionid"/>
+        <KEY NAME="questionid" TYPE="foreign" FIELDS="questionid" REFTABLE="question" REFFIELDS="id" PREVIOUS="primary"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="qtype_music_plays" COMMENT="Number of times a user played the exercise or their answer in a solfege question attempt">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="The user who played"/>
+        <FIELD NAME="usageid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Question usage (attempt) id"/>
+        <FIELD NAME="slot" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Slot of the question in the usage"/>
+        <FIELD NAME="kind" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="exercise" SEQUENCE="false" COMMENT="exercise or answer"/>
+        <FIELD NAME="plays" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Number of plays used"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="attemptkind" UNIQUE="true" FIELDS="userid, usageid, slot, kind"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="qtype_music_pbstat" COMMENT="Anonymous timing and pitch deviations per Playback and check attempt, used to tune the levels">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="level" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="normal" SEQUENCE="false" COMMENT="strict, normal or loose"/>
+        <FIELD NAME="source" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="mic" SEQUENCE="false" COMMENT="mic or midi"/>
+        <FIELD NAME="melodic" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="nexpected" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Expected notes"/>
+        <FIELD NAME="nhit" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Notes matched within the margin"/>
+        <FIELD NAME="nextra" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Extra onsets"/>
+        <FIELD NAME="npitchbad" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Matched notes with a wrong pitch"/>
+        <FIELD NAME="deltas" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON list of timing deviations (ms) of matched notes"/>
+        <FIELD NAME="cents" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="JSON list of pitch deviations (cents) of matched notes"/>
+        <FIELD NAME="tolms" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Timing margin used (ms)"/>
+        <FIELD NAME="tolcents" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Pitch margin used (cents)"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="timecreated" UNIQUE="false" FIELDS="timecreated"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="qtype_music_pbconsent" COMMENT="Log of consent given or withdrawn for audio recordings in Playback and check, per quiz attempt">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="usageid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Question usage (quiz attempt)"/>
+        <FIELD NAME="slot" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Question on which the box was ticked"/>
+        <FIELD NAME="texthash" TYPE="char" LENGTH="32" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="md5 of the consent text shown"/>
+        <FIELD NAME="consenttext" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="The consent text shown at that moment"/>
+        <FIELD NAME="granted" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 = given, 0 = withdrawn"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="userusage" UNIQUE="false" FIELDS="userid, usageid"/>
+        <INDEX NAME="timecreated" UNIQUE="false" FIELDS="timecreated"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

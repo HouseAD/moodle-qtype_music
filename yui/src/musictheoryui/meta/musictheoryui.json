@@ -1,0 +1,11 @@
+{
+  "moodle-qtype_music-musictheoryui": {
+    "requires": [
+        "base",
+        "node",
+        "datatype",
+        "panel",
+        "dd-plugin"
+    ]
+  }
+}

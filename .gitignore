@@ -1,0 +1,4 @@
+.DS_Store
+*.bak
+# Optional local soundfonts are not part of the package (see solfege/soundfonts/LEESMIJ.txt)
+solfege/soundfonts/*-mp3/

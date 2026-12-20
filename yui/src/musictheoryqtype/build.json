@@ -1,0 +1,11 @@
+{
+  "name": "moodle-qtype_music-musictheoryqtype",
+  "builds": {
+    "moodle-qtype_music-musictheoryqtype": {
+      "jsfiles": [
+        "MusicTheory.js",
+        "XMLConverter.js"
+      ]
+    }
+  }
+}

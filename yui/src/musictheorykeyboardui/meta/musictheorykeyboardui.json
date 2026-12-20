@@ -1,0 +1,9 @@
+{
+  "moodle-qtype_music-musictheorykeyboardui": {
+    "requires": [
+        "base",
+        "node",
+        "datatype"
+    ]
+  }
+}
